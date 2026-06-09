@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSEN — Building modern software.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --midnight: #0F172A;
+      --blue: #1D4ED8;
+      --blue-hover: #1a44c2;
+      --light: #F8FAFC;
+      --white: #FFFFFF;
+      --muted: #64748B;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-hover: rgba(29, 78, 216, 0.25);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-card-hover: 0 6px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--midnight);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ───────────────────────────── */
+
+    .page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(15,23,42,0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── Wordmark ─────────────────────────── */
+
+    .wordmark {
+      display: inline-block;
+      margin-bottom: 3.5rem;
+      text-decoration: none;
+    }
+
+    .wordmark-letter {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.38em;
+      color: var(--midnight);
+      text-transform: uppercase;
+    }
+
+    /* ── Headline ─────────────────────────── */
+
+    .headline {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--midnight);
+      margin-bottom: 1.5rem;
+    }
+
+    .headline em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    /* ── Body copy ────────────────────────── */
+
+    .body-copy {
+      font-size: clamp(0.93rem, 2vw, 1.03rem);
+      line-height: 1.75;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 400px;
+      margin: 0 auto 2.8rem;
+    }
+
+    /* ── CTA Button ───────────────────────── */
+
+    .cta-wrap {
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--midnight);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      padding: 0.78rem 1.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.12);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-arrow {
+      font-size: 0.9rem;
+      opacity: 0.65;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    /* ── Product card ─────────────────────── */
+
+    .product-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.5rem;
+      text-align: left;
+      background: var(--light);
+      max-width: 360px;
+      width: 100%;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.22s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .product-card:active {
+      transform: translateY(0);
+    }
+
+    .product-card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .product-label {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .product-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .product-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--midnight);
+    }
+
+    .product-desc {
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.5;
+      padding-left: 1rem;
+    }
+
+    .product-card-right {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--blue);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0.75;
+      transition: opacity 0.2s ease, gap 0.2s ease;
+    }
+
+    .product-card:hover .product-card-right {
+      opacity: 1;
+      gap: 0.4rem;
+    }
+
+    /* ── Footer ───────────────────────────── */
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-copy {
+      font-size: 0.73rem;
+      color: #94A3B8;
+      letter-spacing: 0.04em;
+      font-weight: 300;
+    }
+
+    /* ── Responsive ───────────────────────── */
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 3rem 1.5rem;
+      }
+
+      .wordmark {
+        margin-bottom: 2.8rem;
+      }
+
+      .product-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- Wordmark -->
+      <a class="wordmark" href="#">
+        <span class="wordmark-letter">OSEN</span>
+      </a>
+
+      <!-- Headline -->
+      <h1 class="headline">Building <em>modern</em> software.</h1>
+
+      <!-- Body copy -->
+      <p class="body-copy">
+        OSEN develops digital platforms designed to simplify services, operations and everyday experiences.
+      </p>
+
+      <!-- Primary CTA -->
+      <div class="cta-wrap">
+        <a class="btn-primary" href="https://rentflow-five.vercel.app/" target="_blank" rel="noopener noreferrer">
+          Explore OSEN Space
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Product card (fully clickable) -->
+      <a class="product-card" href="https://rentflow-five.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <div class="product-card-left">
+          <div class="product-label">
+            <span class="product-dot"></span>
+            <span class="product-name">OSEN Space</span>
+          </div>
+          <p class="product-desc">A modern platform for managing spaces, occupants and connected services.</p>
+        </div>
+        <div class="product-card-right">
+          Learn more →
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <p class="footer-copy">© 2026 OSEN</p>
+  </footer>
+
+</body>
+</html>
